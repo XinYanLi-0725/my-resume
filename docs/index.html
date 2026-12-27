@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>中文简历模板 · IntelliStream</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; color: #172b42; background: #edf1f5;
+      font: 15px/1.5 system-ui, "Microsoft YaHei", sans-serif;
+    }
+    header {
+      position: sticky; top: 0; z-index: 1;
+      background: white; border-bottom: 1px solid #dce2e9;
+    }
+    nav, h1, nav a { display: flex; align-items: center; white-space: nowrap; }
+    nav {
+      max-width: 1120px; min-height: 68px; margin: auto;
+      gap: 24px; padding: 0 24px;
+    }
+    h1 { margin: 0 auto 0 0; font-size: 18px; font-weight: 650; gap: 12px; }
+    h1 span { color: #165ac3; letter-spacing: -.6px; font-size: 20px; }
+    h1 span::after {
+      content: ""; display: inline-block; vertical-align: middle;
+      height: 18px; margin-left: 12px; border-right: 1px solid #cad2de;
+    }
+    a { color: inherit; text-decoration: none; }
+    nav a { gap: 6px; min-height: 40px; font-weight: 500; }
+    a:hover { color: #165ac3; }
+    a:focus-visible { outline: 3px solid #3682ed; outline-offset: 3px; }
+    .download { color: white; background: #165ac3; padding: 0 16px; border-radius: 7px; }
+    .download:hover { color: white; background: #10499f; }
+    main { max-width: 912px; margin: 26px auto; padding: 0 20px; }
+    .paper { overflow: hidden; }
+    object { border: 0; }
+    .sheet { display: block; background: white; box-shadow: 0 3px 20px #20345416, 0 0 0 1px #20345412; }
+    img, object { display: block; width: 100%; height: auto; aspect-ratio: 210/297; }
+    @media (max-width: 680px) {
+      nav { min-height: 58px; padding: 0 12px; gap: 14px; font-size: 14px; }
+      h1 { font-size: 16px; }
+      h1 span { display: none; }
+      .download { padding: 0 10px; min-height: 36px; }
+      main { margin: 14px auto; padding: 0 10px; }
+    }
+    @media (max-width: 360px) {
+      nav { gap: 10px; padding: 0 9px; font-size: 13px; }
+      .download { padding: 0 8px; }
+      svg { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav aria-label="简历模板">
+      <h1><span>IntelliStream</span>简历模板</h1>
+      <a href="https://github.com/intellistream/ResumeTemplate">GitHub</a>
+      <a href="main.pdf" target="_blank" rel="noopener">打开 PDF</a>
+      <a class="download" href="https://github.com/intellistream/ResumeTemplate/archive/refs/heads/main.zip">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/>
+        </svg>
+        下载模板
+      </a>
+    </nav>
+  </header>
+  <main>
+    <div class="paper sheet">
+      <a id="preview" href="main.pdf">
+        <img src="preview.png" alt="一页 A4 中文简历预览，点击打开 PDF 原件" width="1782" height="2520">
+      </a>
+    </div>
+  </main>
+  <script>
+    if (navigator.pdfViewerEnabled && matchMedia("(min-width: 860px) and (pointer: fine)").matches) {
+      const preview = document.getElementById("preview");
+      const pdf = document.createElement("object");
+      pdf.type = "application/pdf";
+      pdf.data = "main.pdf#toolbar=0&navpanes=0&view=FitH";
+      pdf.title = "中文简历模板 PDF 预览";
+      preview.replaceWith(pdf);
+      pdf.append(preview);
+    }
+  </script>
+</body>
+</html>

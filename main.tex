@@ -1,0 +1,84 @@
+\documentclass{resume}
+
+\begin{document}
+
+\ResumeTitle{张睿诚}{
+  133-4618-8054 \sep \href{mailto:kimmozrc@qq.com}{kimmozrc@qq.com}\\
+  个人主页：\url{https://kimmozag.github.io/Intro4kimmo}
+}
+
+\section{教育经历}
+
+\ResumeItem{华中科技大学}
+  {计算机科学与技术学院 \quad 计算机 07 班 \sep 硕士}
+  {2024.09—2027.06}
+服务计算技术与系统教育部重点实验室 \quad \textbf{金海-廖小飞系统组} \sep \textbf{GPA: 3.72/4.0} \sep \textbf{CCF A} $\times$ 3
+
+\ResumeItem{重庆邮电大学}
+  {计算机科学与技术学院 \quad 卓越工程师班 \sep 本科}
+  {2020.09—2024.06}
+图像认知重庆市重点实验室 \quad \textbf{高新波三维视觉组} \sep \textbf{GPA: 3.45/4.0} \sep \textbf{CCF C} $\times$ 1
+
+\section{公司实习经历}
+
+\ResumeItem{大模型 KV Cache 管理系统 LMCache}
+  {\textbf{腾讯实习} \quad Python 开发}
+  {2026.05—2026.08}
+\begin{itemize}
+  \item 设计专用于 Multi-Process 模式下 EventBus 可观测组件，实现 L1/L2/CacheBlend 全链路指标覆盖，记录运行时 chunk hash 请求级日志与 token 全局命中率指标，为存储容量分配的 profile 提供离线数据；
+  \item 设计离线 LRU 缓存模拟器，重放线上日志计算不同容量下的命中率曲线，推动录制-重放-分析的容量规划闭环；
+  \item 优化 TensorMemoryAllocator 内存分配策略，支持从多个非连续空闲块批量分配，减少内存碎片带来的资源浪费；
+  \item 修复 L1 LRU 热度统计异常与正序插入导致前缀优先淘汰问题，减少游离的存储坏块以及提升整体 Cache 命中率。
+\end{itemize}
+
+\section{科研项目经历}
+
+\ResumeItem{\href{https://icml.cc/virtual/2026/poster/61844}{流式场景大模型记忆组件评测基准}}
+  {Python 开发，\textbf{CCF A ICML 26}}
+  {2025.06—2026.01}
+\begin{itemize}
+  \item \textbf{华为合作}：构建首个流式场景下组件解耦的大模型评测基准，支撑研发支持动态读写的多级记忆智能体。
+  \item 构建流式评测场景：改造 Locomo、LONGMEMEVAL 等数据集，构建插入与评测交替负载，涵盖使用全流程体验；
+  \item 抽象记忆体组件：定义记忆生命周期，解耦 MemoryOS、Mem0 等主流记忆体组件，提供可组合式的记忆编排 API；
+  \item 多级内存组合与记忆路径优化：搭建并评测多层级记忆体，得到流式场景下执行效率与准确度最优记忆体。
+\end{itemize}
+
+\ResumeItem{\href{https://icml.cc/virtual/2026/poster/63809}{大模型推理编排系统 SAGE}}
+  {Python-C++ 开发，\textbf{CCF A ICML 26}}
+  {2024.10—2025.12}
+\begin{itemize}
+  \item \textbf{B 类国家自然科学基金项目}：开发用于全天候科学探索的多智能体分布式编排系统。
+  \item 编排框架与高可用运行时：设计 DataStream 编排 API，支撑组装 RAG、Self-LOOP 等多种负载，相较 LangGraph 平均减少约 60\% 代码量；解析提交拓扑并编译执行算子，并基于实时负载弹性扩缩算子，确保高负载稳定性；
+  \item 跨语言封装与服务化架构：利用 pybind11 将多个 C++ 项目封装为 Python 模块，统一 CMake 依赖以消除编译冲突；同时设计中间件接入规范，实现服务化封装与跨工作流互调，成功支撑多项科研项目的复杂场景快速落地；
+  \item 工程规范化：制定 pre-commit hook 建立分层架构约束，引入 Ruff、mypy 规范十人级团队代码提交流程。
+\end{itemize}
+
+\ResumeItem{\href{https://github.com/vLLM-HUST/vllm-hust}{面向国产芯片的大模型推理引擎 vLLM-HUST}}
+  {Python 开发}
+  {2025.10—2026.03}
+\begin{itemize}
+  \item \textbf{国家科技重大专项子课题}，开发支撑 AI4SCI 和华为 Ascend 的大模型推理引擎。
+  \item 高性能统一加载架构开发：开发 ModelLoader，支持 Safetensors、GGUF 等异构存储格式的高效解析；通过优化零拷贝读取与内存映射，初步实现 Ascend 910B 上的权重布局适配，降低首次部署模型响应延迟 14\%；
+  \item CLI 工具链开发与启动预校验：开发面向异构芯片 CLI 部署工具，集成 PyPI 自动化发布与环境预检功能；通过对软硬件栈信息的原子化探测与状态缓存，实现引擎启动时的零冗余探测，将冷启动延迟降低 70\%；
+  \item 搭建 CI/CD 测试工作流：搭建自动化 CI/CD 测试流水线，支持 13 个核心仓库的并行开发与回归测试。
+\end{itemize}
+
+\begin{ResumeColumn}{.535\linewidth}{研究产出}
+  2026 \textbf{论文}：\href{https://icml.cc/virtual/2026/poster/61844}{Neuromem-Agent记忆}，\textbf{ICML 26，第一作者}\par
+  2026 \textbf{论文}：\href{https://icml.cc/virtual/2026/poster/63809}{SAGE-推理框架}，\textbf{ICML 26，第二作者}\par
+  2025 ChinaStorage \textbf{系统演示报告}：解耦大模型记忆，\textbf{第一作者}\par
+  2025 \textbf{论文}：\href{https://github.com/CGCL-codes/CANDOR-Bench}{Candorbench-ANNS算法}，\textbf{SIGMOD 26，第三作者}\par
+  2024 \textbf{论文}：\href{https://www.sciencedirect.com/science/article/pii/S0165168424004250}{Cf3d-点云配准}，Signal Processing，\textbf{第一学生作者}\par
+  2023 \textbf{软著}：多模态点云处理系统软件著作权，\textbf{第一作者}\par
+  2023 \textbf{专利}：基于显著锚点几何嵌入的点云配准方法，\textbf{第三作者}\par
+\end{ResumeColumn}\hfill
+\begin{ResumeColumn}{.445\linewidth}{在校荣誉}
+  2025 获得华中科技大学校级学业\textbf{一等奖学金}\par
+  2025 获得 CGCL 实验室\textbf{一等奖学金}\par
+  2024 获得华中科技大学校级学业\textbf{二等奖学金}\par
+  2022 获得 MathorCup 数学建模挑战赛\textbf{国家二等奖}\par
+  2022 获得重庆邮电大学\textbf{三好学生和科研先进个人}称号\par
+  2021 第七届中国互联网+大学生创新创业大赛\textbf{省级金奖}\par
+\end{ResumeColumn}
+
+\end{document}
