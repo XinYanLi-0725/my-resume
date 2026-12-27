@@ -9,7 +9,7 @@
     * { box-sizing: border-box; }
     body {
       margin: 0; height: 100vh; height: 100dvh;
-      display: grid; grid-template-rows: auto minmax(0, 1fr) auto;
+      display: grid; grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr);
       color: #172b42; background: #edf1f5;
       font: 15px/1.5 system-ui, "Microsoft YaHei", sans-serif;
     }
@@ -39,17 +39,20 @@
     button:hover { color: #165ac3; }
     button[aria-pressed="true"] { color: #165ac3; background: white; box-shadow: 0 1px 4px #152c4726; }
     main {
-      grid-area: 2 / 1; min-width: 0; overflow: auto;
-      display: flex; padding: 18px; container-type: size;
+      grid-area: 2 / 1; min-height: 0; overflow: auto;
+      display: flex; padding: 18px;
     }
     .sheet {
-      flex: none; margin: auto; aspect-ratio: 210 / 297;
-      width: min(100%, 210mm, calc((100vh - 110px) * 210 / 297));
-      width: min(100%, 210mm, calc(100cqh * 210 / 297));
-      background: white; box-shadow: 0 3px 20px #20345416, 0 0 0 1px #20345412;
+      flex: none; margin: auto; width: 210mm; height: 297mm;
+      max-width: 100%; max-height: 100%;
+      display: flex; justify-content: center; align-items: center;
     }
-    .actual .sheet { width: 210mm; }
-    .sheet a, img, object { display: block; width: 100%; height: 100%; }
+    .actual .sheet { max-width: none; max-height: none; }
+    .sheet img {
+      display: block; width: auto; height: auto; max-width: 100%; max-height: 100%;
+      object-fit: contain; background: white;
+      box-shadow: 0 3px 20px #20345416, 0 0 0 1px #20345412;
+    }
     @media (max-width: 880px) {
       .zoom { grid-row: 3; margin-bottom: 12px; background: #dfe6ef; }
       main { padding: 12px; }
@@ -87,11 +90,9 @@
     <button type="button" aria-pressed="false">100%</button>
   </div>
   <main aria-label="简历预览" tabindex="0">
-    <div class="sheet">
-      <a id="preview" href="main.pdf#view=Fit">
-        <img src="preview.png" alt="一页 A4 中文简历预览，点击打开 PDF 原件" width="1782" height="2520">
-      </a>
-    </div>
+    <a id="preview" class="sheet" href="main.pdf#view=Fit" target="_blank" rel="noopener">
+      <img src="preview.png" alt="一页 A4 中文简历预览，点击打开 PDF 原件" width="1782" height="2520">
+    </a>
   </main>
   <script>
     const viewer = document.querySelector("main");
@@ -101,31 +102,23 @@
     const [fit, actual] = controls.querySelectorAll("button");
     controls.hidden = false;
 
-    function updateLinks() {
-      const fitsAtFullSize = matchMedia("(min-width: 210mm) and (min-height: calc(297mm + 64px))").matches;
-      const hash = viewer.classList.contains("actual") || fitsAtFullSize ? "zoom=100" : "view=Fit";
-      openPdf.hash = preview.hash = hash;
-    }
-    function setSize(fullSize) {
-      viewer.classList.toggle("actual", fullSize);
+    function setSize(fullSize, automatic = false) {
+      viewer.classList.toggle("actual", fullSize && !automatic);
       fit.setAttribute("aria-pressed", String(!fullSize));
       actual.setAttribute("aria-pressed", String(fullSize));
-      updateLinks();
+      openPdf.hash = preview.hash = fullSize ? "zoom=100" : "view=Fit";
       viewer.scrollTo((viewer.scrollWidth - viewer.clientWidth) / 2, 0);
+    }
+    function adaptToWindow() {
+      viewer.classList.remove("actual");
+      const mm = 96 / 25.4;
+      const { width, height } = preview.getBoundingClientRect();
+      setSize(width >= 210 * mm - 0.1 && height >= 297 * mm - 0.1, true);
     }
     fit.onclick = () => setSize(false);
     actual.onclick = () => setSize(true);
-    addEventListener("resize", updateLinks);
-    updateLinks();
-
-    if (navigator.pdfViewerEnabled && matchMedia("(pointer: fine)").matches) {
-      const pdf = document.createElement("object");
-      pdf.type = "application/pdf";
-      pdf.data = "main.pdf#toolbar=0&navpanes=0&view=Fit";
-      pdf.title = "中文简历模板 PDF 预览";
-      preview.replaceWith(pdf);
-      pdf.append(preview);
-    }
+    addEventListener("resize", adaptToWindow);
+    adaptToWindow();
   </script>
 </body>
 </html>

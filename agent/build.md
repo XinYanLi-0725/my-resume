@@ -18,6 +18,6 @@ python agent/build.py
 
 脚本会重新编译、检查单页 A4 和排版告警，再从同一份 PDF 更新 `docs/main.pdf` 与 `docs/preview.png`。它只在本地运行，不提交、不推送。若没有 Python，可手动完成上述检查，复制 PDF 到 `docs/main.pdf`，再运行 `pdftoppm -png -singlefile -scale-to 2520 docs/main.pdf docs/preview`。
 
-在本地预览 `docs/index.html`。默认应显示完整一页，切换至 100% 后应能滚动查看，再点“适合页面”能回到整页。手机和不支持内嵌 PDF 的浏览器使用预览图。
+在浏览器中检查 `docs/index.html`。首页用 PDF 生成的高清图预览，点击简历或“打开 PDF”可在新标签页查看原件。窗口放得下 A4 时，默认按 100% 显示。空间不足时，自动缩小到整页可见。调整窗口宽高，确认照片、日期和底部两栏都完整，初次打开时没有滚动条。再测试手动切换“100%”和“适合页面”。
 
 检查通过后，按[发布指南](publish.md)推送并核对站点。
