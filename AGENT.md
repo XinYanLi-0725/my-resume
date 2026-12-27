@@ -1,23 +1,14 @@
-# 简历编辑指南
+# 帮用户制作简历
 
-## 先确认编辑对象
+先看用户想拿到什么。只需要一份 PDF，就在本地完成。想要能分享的个人主页，就在用户自己的仓库完成制作和发布。
 
-- 给组员制作简历时，在个人副本中工作。示例中的姓名、照片、联系方式和经历都属于原作者，不能当作组员的信息。
-- 只使用本人提供的事实。缺少日期、指标、作者顺序或网址时，先询问或省略。修改链接时同时核对显示文字和跳转目标。
-- 个人简历默认只在本地生成。只有明确要求更新公开模板时，才替换 `docs/` 中的预览或推送到课题组仓库。
+| 用户的目标 | 按顺序阅读 |
+| --- | --- |
+| 用现有材料制作或修改 PDF | [编辑简历](agent/edit.md) → [编译与检查](agent/build.md) |
+| 第一次做个人简历主页 | [创建个人 Fork](agent/fork.md) → [编辑简历](agent/edit.md) → [编译与检查](agent/build.md) → [发布主页](agent/publish.md) |
+| 更新已有的个人主页 | [核对现有仓库](agent/fork.md) → [编辑简历](agent/edit.md) → [编译与检查](agent/build.md) → [更新发布](agent/publish.md) |
+| 维护课题组模板 | [编译与检查](agent/build.md) → [更新课题组模板](agent/publish.md#更新课题组模板) |
 
-## 编辑与编译
+个人简历只写入本地副本或用户自己的仓库。用户明确要求维护课题组模板时，才向 `intellistream/ResumeTemplate` 推送。
 
-- 正文在 `main.tex`。用 `\ResumeTitle{姓名}{联系方式}` 设置页首，用 `\ResumeItem{标题}{补充信息}{日期}` 添加学校或项目。照片使用根目录的 `photo.png`，可删除。
-- 排版在 `resume.cls`。保持 A4 单页、日期右对齐和底部双栏。篇幅过长先精简重复表述，保留关键结果。不要用注释堆放旧稿。
-- 在仓库根目录运行 `latexmk main.tex`。`latexmkrc` 已选用 XeLaTeX。检查 `main.log` 中的缺字和溢出提示，打开 `main.pdf` 核对页数、照片、书签、链接和页尾。
-
-## 更新公开预览
-
-GitHub Pages 从 `main` 分支的 `docs/` 发布。确认内容可公开后，将新生成的 `main.pdf` 复制到 `docs/main.pdf`，再从根目录用 Poppler 生成 README 和手机共用的预览图。
-
-```sh
-pdftoppm -png -singlefile -scale-to 2520 docs/main.pdf docs/preview
-```
-
-核对 `docs/index.html` 的桌面和手机预览与 PDF 一致。提交前检查差异，排除临时文件和个人副本。
+如果用户要求先看效果，交付本地 PDF 后等用户确认再推送。完成发布后，返回已验证的主页、PDF 和仓库链接。
