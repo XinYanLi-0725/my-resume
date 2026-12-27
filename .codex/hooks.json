@@ -1,0 +1,17 @@
+{
+  "description": "首次使用时提示本人配置独立的本地简历目录。只读配置状态并记录已提醒，不读取个人材料。",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "^(startup|resume)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -e \"const root=require('node:child_process').execFileSync('git',['rev-parse','--show-toplevel']).toString().trim(); require(root+'/agent/setup.mjs').notify()\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}
