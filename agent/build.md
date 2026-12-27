@@ -1,6 +1,6 @@
 # 编译与检查
 
-在仓库根目录操作。`latexmkrc` 已选用 XeLaTeX。只做本地简历时，运行 `latexmk main.tex`，将根目录的 `main.pdf` 交给用户即可。
+使用首次配置的个人副本时，进入 `node agent/setup.mjs --status` 返回的个人目录再操作。维护公共模板或已确认的个人发布仓库时才在其根目录操作。`latexmkrc` 已选用 XeLaTeX。只做本地简历时，运行 `latexmk main.tex`，将同目录的 `main.pdf` 交给用户即可。
 
 ## 检查 PDF
 

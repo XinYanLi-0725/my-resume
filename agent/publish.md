@@ -4,6 +4,8 @@
 
 ## 推送前
 
+按 [AGENT.md](../AGENT.md) 逐次确认。以下命令只用于该次已批准的目标和分支。若使用 PR，推送到已确认的工作分支，核对检查结果并按授权合并。
+
 核对用户同意公开的内容。公开 Fork 的提交历史也会保留源码、联系方式和照片，即使尚未启用 Pages。只暂存本次需要的文件，删除照片时也要提交删除记录。
 
 ```sh
@@ -49,4 +51,4 @@ gh api repos/OWNER/REPO/pages --jq .html_url
 
 ## 更新课题组模板
 
-仅当用户明确要求维护 `intellistream/ResumeTemplate` 时使用。保留课题组标识和下载模板入口，核对远端及分支，按本次改动选择暂存文件。正文或样式有变化时，按[编译指南](build.md)同步两份预览。推送至 `main`，按上面的验证步骤检查已配置的 [课题组预览页](https://lab.sage.org.ai/ResumeTemplate/)。
+仅当用户明确要求维护 `intellistream/ResumeTemplate` 时使用。保留课题组标识和下载模板入口，核对远端及分支，按本次改动选择暂存文件。正文或样式有变化时，按[编译指南](build.md)同步两份预览。按本次授权的分支和 PR 流程合入 `main` 后，按上面的验证步骤检查已配置的 [课题组预览页](https://lab.sage.org.ai/ResumeTemplate/)。
