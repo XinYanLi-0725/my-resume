@@ -1,84 +1,60 @@
 \documentclass{resume}
+\linespread{1.38}
+\setlist[itemize]{leftmargin=1.35em,labelsep=.45em,topsep=2pt,itemsep=1.5pt,parsep=0pt,partopsep=0pt}
+\ctexset{section={beforeskip=10pt,afterskip=6pt}}
 
 \begin{document}
 
-\ResumeTitle{张睿诚}{
-  133-4618-8054 \sep \href{mailto:kimmozrc@qq.com}{kimmozrc@qq.com}\\
-  个人主页：\url{https://kimmozag.github.io/Intro4kimmo}
+\ResumeTitle{李心砚}{
+  \href{mailto:3255765068@qq.com}{3255765068@qq.com}
+  \sep \href{https://github.com/XinYanLi-0725}{github.com/XinYanLi-0725}
 }
 
 \section{教育经历}
+\ResumeItem{华中科技大学}{计算机学院 \quad 计算机科学与技术 \sep 硕士}{2026.09—至今}
+\ResumeItem{华中科技大学}{生命学院 \quad 生物信息学（国家基地班）\sep 本科}{2022.09—2026.06}
+主修课程\quad 数据结构与算法、数据库技术及应用、深度学习、组学数据分析与可视化
 
-\ResumeItem{华中科技大学}
-  {计算机科学与技术学院 \quad 计算机 07 班 \sep 硕士}
-  {2024.09—2027.06}
-服务计算技术与系统教育部重点实验室 \quad \textbf{金海-廖小飞系统组} \sep \textbf{GPA: 3.72/4.0} \sep \textbf{CCF A} $\times$ 3
-
-\ResumeItem{重庆邮电大学}
-  {计算机科学与技术学院 \quad 卓越工程师班 \sep 本科}
-  {2020.09—2024.06}
-图像认知重庆市重点实验室 \quad \textbf{高新波三维视觉组} \sep \textbf{GPA: 3.45/4.0} \sep \textbf{CCF C} $\times$ 1
-
-\section{公司实习经历}
-
-\ResumeItem{大模型 KV Cache 管理系统 LMCache}
-  {\textbf{腾讯实习} \quad Python 开发}
-  {2026.05—2026.08}
+\section{科研与项目经历}
+\ResumeItem{Bio-vLLM 与 Scientist-vLLM}{架构展示与性能分析页面开发}{2026.12}
 \begin{itemize}
-  \item 设计专用于 Multi-Process 模式下 EventBus 可观测组件，实现 L1/L2/CacheBlend 全链路指标覆盖，记录运行时 chunk hash 请求级日志与 token 全局命中率指标，为存储容量分配的 profile 提供离线数据；
-  \item 设计离线 LRU 缓存模拟器，重放线上日志计算不同容量下的命中率曲线，推动录制-重放-分析的容量规划闭环；
-  \item 优化 TensorMemoryAllocator 内存分配策略，支持从多个非连续空闲块批量分配，减少内存碎片带来的资源浪费；
-  \item 修复 L1 LRU 热度统计异常与正序插入导致前缀优先淘汰问题，减少游离的存储坏块以及提升整体 Cache 命中率。
+  \item 围绕 BioCompose 重绘架构图，标注对 vLLM-HUST 的依赖，支持分区浏览和矢量图下载。
+  \item 按模型归集任务覆盖情况、性能对照与版本验收结果，在提交时间线上关联基准测试和验收报告，便于追溯每次代码变更对应的测试结果。
 \end{itemize}
 
-\section{科研项目经历}
-
-\ResumeItem{\href{https://icml.cc/virtual/2026/poster/61844}{流式场景大模型记忆组件评测基准}}
-  {Python 开发，\textbf{CCF A ICML 26}}
-  {2025.06—2026.01}
+\ResumeItem{大模型提示驱动的自噬分子调控机制研究}{核心成员}{2025.10—2026.06}
 \begin{itemize}
-  \item \textbf{华为合作}：构建首个流式场景下组件解耦的大模型评测基准，支撑研发支持动态读写的多级记忆智能体。
-  \item 构建流式评测场景：改造 Locomo、LONGMEMEVAL 等数据集，构建插入与评测交替负载，涵盖使用全流程体验；
-  \item 抽象记忆体组件：定义记忆生命周期，解耦 MemoryOS、Mem0 等主流记忆体组件，提供可组合式的记忆编排 API；
-  \item 多级内存组合与记忆路径优化：搭建并评测多层级记忆体，得到流式场景下执行效率与准确度最优记忆体。
+  \item 优化大语言模型提示词和思维树推理策略，从文献中提取与自噬相关的蛋白质翻译后修饰（PTM）事件。
+  \item 协助构建自噬 PTM 关系型数据库，收录跨物种记录 \textbf{200 余条}。使用 Python 清洗数据，通过 Cytoscape 绘制调控网络并识别关键调控因子。
 \end{itemize}
 
-\ResumeItem{\href{https://icml.cc/virtual/2026/poster/63809}{大模型推理编排系统 SAGE}}
-  {Python-C++ 开发，\textbf{CCF A ICML 26}}
-  {2024.10—2025.12}
+\ResumeItem{基于 RNA-seq 数据的基因组变异分析与功能验证}{生物信息学分析}{2024.09—2024.10}
 \begin{itemize}
-  \item \textbf{B 类国家自然科学基金项目}：开发用于全天候科学探索的多智能体分布式编排系统。
-  \item 编排框架与高可用运行时：设计 DataStream 编排 API，支撑组装 RAG、Self-LOOP 等多种负载，相较 LangGraph 平均减少约 60\% 代码量；解析提交拓扑并编译执行算子，并基于实时负载弹性扩缩算子，确保高负载稳定性；
-  \item 跨语言封装与服务化架构：利用 pybind11 将多个 C++ 项目封装为 Python 模块，统一 CMake 依赖以消除编译冲突；同时设计中间件接入规范，实现服务化封装与跨工作流互调，成功支撑多项科研项目的复杂场景快速落地；
-  \item 工程规范化：制定 pre-commit hook 建立分层架构约束，引入 Ruff、mypy 规范十人级团队代码提交流程。
+  \item 使用 Trimmomatic 和 fastp 进行质量控制，利用 BFC 纠正测序错误，通过 Shell 脚本串联 SPAdes、BLAST 和 GATK，完成序列组装、比对与变异分析。
+  \item 绘制箱线图与热图，结合文献和 qPCR 结果验证差异表达基因，识别与基因功能相关的变异。
 \end{itemize}
 
-\ResumeItem{\href{https://github.com/vLLM-HUST/vllm-hust}{面向国产芯片的大模型推理引擎 vLLM-HUST}}
-  {Python 开发}
-  {2025.10—2026.03}
+\section{实习经历}
+\ResumeItem{北京永洪商智科技有限公司}{后端开发实习生}{2025.06}
 \begin{itemize}
-  \item \textbf{国家科技重大专项子课题}，开发支撑 AI4SCI 和华为 Ascend 的大模型推理引擎。
-  \item 高性能统一加载架构开发：开发 ModelLoader，支持 Safetensors、GGUF 等异构存储格式的高效解析；通过优化零拷贝读取与内存映射，初步实现 Ascend 910B 上的权重布局适配，降低首次部署模型响应延迟 14\%；
-  \item CLI 工具链开发与启动预校验：开发面向异构芯片 CLI 部署工具，集成 PyPI 自动化发布与环境预检功能；通过对软硬件栈信息的原子化探测与状态缓存，实现引擎启动时的零冗余探测，将冷启动延迟降低 70\%；
-  \item 搭建 CI/CD 测试工作流：搭建自动化 CI/CD 测试流水线，支持 13 个核心仓库的并行开发与回归测试。
+  \item 使用 Java 开发企业级 BI 平台的数据采集与建模模块，为前端报表提供数据，相关单元测试覆盖率达 \textbf{85\%}。
+  \item 利用 Redis 缓存和异步队列优化高并发查询与数据处理流程，改进日志监控，定位并解决数据同步延迟问题。
 \end{itemize}
 
-\begin{ResumeColumn}{.535\linewidth}{研究产出}
-  2026 \textbf{论文}：\href{https://icml.cc/virtual/2026/poster/61844}{Neuromem-Agent记忆}，\textbf{ICML 26，第一作者}\par
-  2026 \textbf{论文}：\href{https://icml.cc/virtual/2026/poster/63809}{SAGE-推理框架}，\textbf{ICML 26，第二作者}\par
-  2025 ChinaStorage \textbf{系统演示报告}：解耦大模型记忆，\textbf{第一作者}\par
-  2025 \textbf{论文}：\href{https://github.com/CGCL-codes/CANDOR-Bench}{Candorbench-ANNS算法}，\textbf{SIGMOD 26，第三作者}\par
-  2024 \textbf{论文}：\href{https://www.sciencedirect.com/science/article/pii/S0165168424004250}{CF3d-点云检索}，Signal Processing，\textbf{第一学生作者}\par
-  2023 \textbf{软著}：多模态点云处理系统软件著作权，\textbf{第一作者}\par
-  2023 \textbf{专利}：基于显著锚点几何嵌入的点云配准方法，\textbf{第三作者}\par
-\end{ResumeColumn}\hfill
-\begin{ResumeColumn}{.445\linewidth}{在校荣誉}
-  2025 获得华中科技大学校级学业\textbf{一等奖学金}\par
-  2025 获得 CGCL 实验室\textbf{一等奖学金}\par
-  2024 获得华中科技大学校级学业\textbf{二等奖学金}\par
-  2022 获得 MathorCup 数学建模挑战赛\textbf{国家二等奖}\par
-  2022 获得重庆邮电大学\textbf{三好学生和科研先进个人}称号\par
-  2021 第七届中国互联网+大学生创新创业大赛\textbf{省级金奖}\par
-\end{ResumeColumn}
+\ResumeItem{华大生物研究院}{微生物组数据分析实习生}{2025.05}
+\begin{itemize}
+  \item 调研生物大语言模型和多组学分析平台在微生物研究中的应用，利用公共数据库补充微生物组项目数据。
+  \item 开发数据库查询模块，按用户选择的条件筛选 \texttt{.phe} 文件，生成结果报告与可视化图表。
+\end{itemize}
+
+\section{开源贡献}
+\ResumeItem{SuperStudents}{\href{https://github.com/intellistream/SuperStudents/pull/6}{GitHub PR \#6，已合并}}{2026.12}
+\begin{itemize}
+  \item 修复周报采集器在压缩合并或变基后遗漏原始提交的问题，按提交哈希去重，补充分页和跨月场景的回归测试。
+\end{itemize}
+
+\section{专业技能与证书}
+\textbf{编程与工具}\quad Python、C++、SQL、R、Java、Shell、Redis、Cytoscape\par
+\textbf{语言与证书}\quad 雅思 7.0、CET-4、CET-6、全国计算机等级考试三级网络技术、四级网络工程师
 
 \end{document}
